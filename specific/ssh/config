@@ -72,9 +72,9 @@ Host piaware
   User pi
   Hostname piaware.local
 
-Host magicmirroros
-  User pi
-  Hostname magicmirroros.local
+Host tinted
+  User nat
+  Hostname tinted.local
 
 Host newyork
   Hostname newyork.welch.io
