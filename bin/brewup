@@ -14,3 +14,7 @@ brew cleanup
 )
 
 gcloud components update -q
+
+if command -v lrl >/dev/null 2>&1; then
+  lrl upgrade
+fi
