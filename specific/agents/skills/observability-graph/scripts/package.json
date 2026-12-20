@@ -3,9 +3,9 @@
   "private": true,
   "type": "module",
   "dependencies": {
-    "@expo-google-fonts/inter": "0.4.2",
+    "@expo-google-fonts/inter": "0.4.3",
     "@resvg/resvg-js": "2.6.2",
-    "vega": "6.4.0",
+    "vega": "6.4.2",
     "vega-lite": "6.5.0"
   }
 }
