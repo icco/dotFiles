@@ -51,7 +51,8 @@ func updateOhMyZsh(ctx context.Context) error {
 	}
 	for _, entry := range entries {
 		name := entry.Name()
-		if name == ".git" || name == "custom" {
+		// .github holds upstream CI (and its npm lockfile) that never runs here.
+		if name == ".git" || name == ".github" || name == "custom" {
 			log.Printf("Skipping %s...\n", name)
 			continue
 		}

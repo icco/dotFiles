@@ -1,7 +1,0 @@
-{
-  "name": "ohmyzsh-installer-deploy",
-  "private": true,
-  "devDependencies": {
-    "vercel": "69.1.0"
-  }
-}
