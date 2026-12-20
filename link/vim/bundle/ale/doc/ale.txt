@@ -835,6 +835,11 @@ or |g:ale_floating_preview| is set to `true` or `1`, the hover information
 will show in a floating window. The borders of the floating preview window can
 be customized by setting |g:ale_floating_window_border|.
 
+In Vim, <Esc> closes a floating preview. If it has more text than fits, then
+|CTRL-E|, |CTRL-Y|, |CTRL-D|, |CTRL-U|, |CTRL-F|, and |CTRL-B| scroll the
+preview instead of the buffer. Set `filter` in
+|g:ale_floating_preview_popup_opts| to change this. See |popup-filter|.
+
 For Vim 8.1+ terminals, mouse hovering is disabled by default. Enabling
 |balloonexpr| commands in terminals can cause scrolling issues in terminals,
 so ALE will not attempt to show balloons unless |g:ale_set_balloons| is set to
@@ -2348,12 +2353,23 @@ g:ale_root
   This option is used to determine the project root for a linter. If the value
   is a |Dictionary|, it maps a linter to either a |String| containing the
   project root or a |Funcref| to call to look up the root. The |Funcref| is
-  provided the buffer number as its argument. If the the value is a string, it
+  provided the buffer number as its argument. If the value is a string, it
   will be interpreted as the project root itself.
 
   If neither variable yields a result, a linter-specific function is invoked to
   detect a project root. If this, too, yields no result, and the linter is an
   LSP linter, it will not run.
+
+                                                         *ale-options.vcs_root*
+                                                               *g:ale_vcs_root*
+                                                               *b:ale_vcs_root*
+vcs_root
+g:ale_vcs_root
+  Type: |List|
+  Default: `['git', 'got', 'hg']`
+
+  This option configures which version control systems ALE will check when
+  looking for project roots. Supported values are `'git'`, `'got'`, and `'hg'`.
 
                                                       *ale-options.save_hidden*
                                                             *g:ale_save_hidden*
@@ -3747,6 +3763,7 @@ documented in additional help files.
     fatou.................................|ale-julia-fatou|
     languageserver........................|ale-julia-languageserver|
   kotlin..................................|ale-kotlin-options|
+    kotlin_lsp............................|ale-kotlin-kotlin-lsp|
     kotlinc...............................|ale-kotlin-kotlinc|
     ktlint................................|ale-kotlin-ktlint|
     languageserver........................|ale-kotlin-languageserver|
@@ -3780,6 +3797,7 @@ documented in additional help files.
     cspell................................|ale-markdown-cspell|
     dprint................................|ale-markdown-dprint|
     harper................................|ale-markdown-harper|
+    lintlang..............................|ale-markdown-lintlang|
     markdownlint-cli......................|ale-markdown-markdownlint-cli|
     markdownlint-cli2.....................|ale-markdown-markdownlint-cli2|
     marksman..............................|ale-markdown-marksman|
@@ -4470,8 +4488,8 @@ documented in additional help files.
     warning and to not style error or warning. They also are mutually
     exclusive and nostyle has priority over style.
 
-  Flags can be combined to create create custom jumping. Thus you can use
-  ":ALENext -wrap -error -nosyle" to jump to the next error which is not a
+  Flags can be combined to create custom jumping. Thus you can use
+  ":ALENext -wrap -error -nostyle" to jump to the next error which is not a
   style error while going back to the beginning of the file if needed.
 
   `:ALEFirst` goes to the first error or warning in the buffer, while `:ALELast`

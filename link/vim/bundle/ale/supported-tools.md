@@ -144,7 +144,7 @@ formatting.
   * [coffee](http://coffeescript.org/)
   * [coffeelint](https://www.npmjs.com/package/coffeelint)
 * Crystal
-  * [ameba](https://github.com/veelenga/ameba) :floppy_disk:
+  * [ameba](https://github.com/crystal-ameba/ameba) :floppy_disk:
   * [crystal](https://crystal-lang.org/) :floppy_disk:
 * CSS
   * [VSCode CSS language server](https://github.com/hrsh7th/vscode-langservers-extracted)
@@ -399,6 +399,7 @@ formatting.
   * [fatou](https://github.com/jolars/fatou) :speech_balloon:
   * [languageserver](https://github.com/JuliaEditorSupport/LanguageServer.jl)
 * Kotlin
+  * [kotlin-lsp](https://github.com/Kotlin/kotlin-lsp)
   * [kotlinc](https://kotlinlang.org) :floppy_disk:
   * [ktlint](https://ktlint.github.io)
   * [languageserver](https://github.com/fwcd/KotlinLanguageServer) see `:help ale-integration-kotlin` for configuration instructions
@@ -447,6 +448,7 @@ formatting.
   * [dprint](https://dprint.dev)
   * [harper](https://github.com/elijah-potter/harper) :speech_balloon:
   * [languagetool](https://languagetool.org/) :floppy_disk: :speech_balloon:
+  * [lintlang](https://github.com/hermes-labs-ai/lintlang)
   * [markdownlint-cli](https://github.com/igorshubovych/markdownlint-cli) :floppy_disk:
   * [markdownlint-cli2](https://github.com/DavidAnson/markdownlint-cli2) :floppy_disk:
   * [marksman](https://github.com/artempyanykh/marksman) :speech_balloon:

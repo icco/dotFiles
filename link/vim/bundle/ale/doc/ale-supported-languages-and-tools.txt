@@ -389,6 +389,7 @@ Notes:
   * `fatou`
   * `languageserver`
 * Kotlin
+  * `kotlin-lsp`
   * `kotlinc`!!
   * `ktlint`
   * `languageserver`
@@ -437,6 +438,7 @@ Notes:
   * dprint
   * `harper`
   * `languagetool`!!
+  * `lintlang`
   * `markdownlint-cli`!!
   * `markdownlint-cli2`!!
   * `marksman`
