@@ -13,7 +13,7 @@ tasks:
       - go mod tidy
       - go build -o /tmp/ ./...
       - git add go.*
-      - 'git ci -m ''chore: update go deps'''
+      - 'git diff --cached --quiet -- go.mod go.sum || git ci -m ''chore: update go deps'''
       - git push -u
   infect:
     desc: Install dotfiles
