@@ -46,7 +46,7 @@ jobs:
       - name: Set up Go
         uses: actions/setup-go@v7
         with:
-          go-version: "1.24"
+          go-version-file: go.mod
       - name: Run go mod tidy
         run: go mod tidy
       - name: Run go vet
@@ -64,12 +64,12 @@ jobs:
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
           fetch-depth: 0
-      - uses: reviewdog/action-yamllint@v1
+      - uses: reviewdog/action-yamllint@884438037f62a3a1f821cb725a50a08e1e1af9b0
         with:
           github_token: ${{ secrets.github_token }}
           reporter: github-pr-check
       - name: Install yq
-        uses: dcarbone/install-yq-action@v1.3.1
+        uses: dcarbone/install-yq-action@4075b4dca348d74bd83f2bf82d30f25d7c54539b
       - name: Format YAML files with yq
         run: |
           # Format all YAML files in place, excluding vendored trees under link/
@@ -78,9 +78,9 @@ jobs:
             yq -iP '.' "$file"
           done
       - name: Commit YAML formatting changes
-        uses: stefanzweifel/git-auto-commit-action@v7
+        uses: stefanzweifel/git-auto-commit-action@ba8f12b1ba51822476f48735ae8e6308bd9f8be6
         with:
-          commit_message: 'feat: format YAML files with yq'
+          commit_message: 'chore: format yaml files with yq'
           file_pattern: '*.yml *.yaml :!.github/workflows/* :!link/*'
           commit_author: GitHub Actions <actions@github.com>
           commit_user_name: github-actions[bot]

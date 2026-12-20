@@ -1,17 +1,5 @@
 version: 2
 updates:
-  - package-ecosystem: docker
-    directory: /
-    schedule:
-      interval: weekly
-    commit-message:
-      prefix: chore(deps)
-    cooldown:
-      default-days: 7
-    groups:
-      docker:
-        patterns:
-          - '*'
   - package-ecosystem: gomod
     directory: /
     schedule:
@@ -36,15 +24,15 @@ updates:
       github-actions:
         patterns:
           - '*'
-  - package-ecosystem: terraform
-    directory: /
+  - package-ecosystem: npm
+    directory: /specific/agents/skills/observability-graph/scripts
     schedule:
       interval: weekly
-    groups:
-      terraform:
-        patterns:
-          - '*'
     commit-message:
       prefix: chore(deps)
     cooldown:
       default-days: 7
+    groups:
+      npm:
+        patterns:
+          - '*'
