@@ -94,8 +94,11 @@ func upgradePlugin(ctx context.Context, repo string) error {
 		return fmt.Errorf("failed to clone plugin %s: %s: %w", repo, string(out), err)
 	}
 
-	if err := os.RemoveAll(filepath.Join(pluginDir, ".git")); err != nil {
-		return fmt.Errorf("failed to remove .git directory from %s: %w", pluginDir, err)
+	// .github holds upstream CI that never runs here.
+	for _, dir := range []string{".git", ".github"} {
+		if err := os.RemoveAll(filepath.Join(pluginDir, dir)); err != nil {
+			return fmt.Errorf("failed to remove %s directory from %s: %w", dir, pluginDir, err)
+		}
 	}
 
 	// Strip .terraform/ — vendored by hashivim/vim-terraform fixtures, shouldn't be committed.
