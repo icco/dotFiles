@@ -1,6 +1,4 @@
-# The following lines were added by Docker Desktop to add commands to your PATH.
-export PATH="$PATH:/Users/nat/.docker/bin"
-# End of Docker Desktop section.
+if [ -d "$HOME/.docker/bin" ]; then export PATH="$PATH:$HOME/.docker/bin"; fi
 
 # include .bashrc if it exists
 if [ -f ~/.bashrc ]; then
@@ -8,5 +6,3 @@ if [ -f ~/.bashrc ]; then
 fi
 
 # vim: set filetype=sh:
-
-. "$HOME/.local/bin/env"
