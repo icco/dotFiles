@@ -2,13 +2,9 @@
 .bash_history
 *.spl
 *.swp
-link/gkrellm/data/*/*
-.rake_t_cache
 .DS_Store
 .bundle
 link/vim/view/~*
-link/vim/bundle/ag/.netrwhist
-link/vim/bundle/vim-tickscript/.netrwhist
 .netrwhist
 **/.terraform/
 node_modules/
