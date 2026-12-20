@@ -4,9 +4,6 @@ export TZ="UTC"
 export ART_API_URL=https://art.natwelch.com
 export ART_API_AUDIENCE=32555940559.apps.googleusercontent.com
 
-# Add iterm2 support
-test -e "${HOME}/.iterm2_shell_integration.zsh" && source "${HOME}/.iterm2_shell_integration.zsh"
-
 # Try and fix PATH
 export PATH="/opt/homebrew/bin:/usr/local/sbin:/usr/local/bin:${HOME}/.local/bin/:$PATH"
 

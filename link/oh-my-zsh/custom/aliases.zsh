@@ -1,9 +1,5 @@
 ## Handy file for aliases, keep them seperate you here?
 
-# Write vim log to disk
-# http://www.drbunsen.org/vim-croquet/
-alias vim='vim -w ~/.vimlog "$@"'
-
 ## enable color support of ls and also add handy aliases
 if [ "$TERM" != "dumb" ]; then
     #eval "dircolors -b"
@@ -16,8 +12,6 @@ alias ll='ls -lh'
 alias lt='ls -lth'
 alias la='ls -A'
 alias l='ls -CF'
-
-pidof () { ps -Acw | egrep -i $@ | awk '{print $1}'; }
 
 # A better which
 #alias which='alias | /usr/bin/which --tty-only --read-alias --show-dot --show-tilde'
@@ -59,8 +53,6 @@ dotenv () {
   [ -f .env ] && . .env
   set +a
 }
-
-alias fuck='sudo $(history -p \!\!)'
 
 # Generates an aws_session so you can role switch.
 function aws_session() {
