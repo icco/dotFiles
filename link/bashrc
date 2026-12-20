@@ -38,7 +38,7 @@ fi
 
 export EDITOR="/usr/bin/vim"
 
-export GREP_COLOR="1;33"
+export GREP_COLORS='mt=1;33'
 alias grep='grep --color=auto'
 alias ll='/bin/ls -l'
 
