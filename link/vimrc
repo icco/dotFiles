@@ -49,12 +49,9 @@ set expandtab          " expand tabs with spaces
 set tabstop=2          " <Tab> move three characters
 set shiftwidth=2       " >> and << shift 3 spaces
 "set textwidth=79       " hard wrap at 79 characters
-set modeline           " check for a modeline
 set softtabstop=2      " see spaces as tabs
 set scrolloff=5        " start scrolling when cursor is N lines from edge
 
-" whoa... wtf?
-set nowrap             " don't soft wrap
 set wrap               " linewrap
 
 " turns status line always on and configures it
@@ -123,7 +120,6 @@ let g:vim_markdown_frontmatter = 1
 let g:vim_markdown_strikethrough = 1
 
 au BufRead,BufNewFile *.md set ft=markdown
-au BufRead,BufNewFile *.md let b:copilot_enabled = v:false
 
 " Makefiles
 au BufRead,BufNewFile [Mm]akefile* set noet ts=8 sw=8 nocindent list lcs=tab:>-,trail:x
@@ -166,9 +162,6 @@ au BufRead,BufNewFile *.template set ft=htmldjango
 " Go Templates
 au BufRead,BufNewFile *.tpl set ft=gotplhtml
 
-" Go Lint
-set rtp+=$GOPATH/src/github.com/golang/lint/misc/vim
-
 " Go Fmt
 au BufWritePre,FileWritePre *.go :GoFmt
 
@@ -178,6 +171,9 @@ autocmd FileType json autocmd BufWritePre <buffer> %!jq .
 " Turn on terraform auto fmt
 let g:terraform_fmt_on_save=1
 let g:terraform_align=0
+if !executable('terraform') && executable('tofu')
+  let g:terraform_binary_path = 'tofu'
+endif
 
 """"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
 " Key Bindings
@@ -185,9 +181,6 @@ let g:terraform_align=0
 " Remove trailing spaces from lines w/ F6:
 " http://vim.wikia.com/wiki/Remove_unwanted_spaces
 :nnoremap <Leader>l :let _s=@/<Bar>:%s/\s\+$//e<Bar>:let @/=_s<Bar>:nohl<CR>
-
-" Shawn's code was cool, but this works on all vcs'
-:nnoremap <Leader>b :VCSBlame<CR>
 
 " Because we like our line numbers sometimes...
 :nnoremap <Leader>n :set invnumber<CR>
@@ -214,6 +207,3 @@ let g:terraform_align=0
 :nnoremap <Leader>a <c-w><Left><CR>
 :nnoremap <Leader>d <c-w><Right><CR>
 
-" Copilot settings
-let g:copilot_workspace_folders = ["~/Projects/", "~/Work/"]
-let g:copilot_filetypes = { 'typst': v:false, }
