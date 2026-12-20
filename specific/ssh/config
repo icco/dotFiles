@@ -82,9 +82,15 @@ Host newyork
   Port 4022
   Compression yes
 
-Host whatbox.ca
+Host naiad.whatbox
   User icco
   Hostname naiad.whatbox.ca
+  Compression no
+  KeepAlive yes
+
+Host salak.whatbox
+  User icco
+  Hostname salak.whatbox.ca
   Compression no
   KeepAlive yes
 
