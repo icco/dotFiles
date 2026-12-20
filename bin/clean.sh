@@ -17,6 +17,6 @@ yarn cache clean
 npm cache clean --force
 pnpm cache delete
 
-sudo rm -rf $GOPATH/pkg/
+go clean -modcache
 
 docker system prune -af
