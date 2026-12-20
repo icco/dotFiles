@@ -171,6 +171,9 @@ autocmd FileType json autocmd BufWritePre <buffer> %!jq .
 " Turn on terraform auto fmt
 let g:terraform_fmt_on_save=1
 let g:terraform_align=0
+if !executable('terraform') && executable('tofu')
+  let g:terraform_binary_path = 'tofu'
+endif
 
 """"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
 " Key Bindings
