@@ -7,22 +7,11 @@ function reset() {
 }
 
 case $1 in
-tbp)
-  reset
-  git config --add user.email nat@timebyping.com
-  git config --add user.signingkey F1977DF8
-  git config --add commit.gpgsign true
-  ;;
 icco)
   reset
   git config --add user.email nat@natwelch.com
-  git config --add user.signingkey C4EEF77F
+  git config --add user.signingkey 27E1EC35A2C3822379094DB5A931B605C4EEF77F
   git config --add commit.gpgsign true
-  ;;
-google)
-  reset
-  git config --add user.email natwelch@google.com
-  git config --add commit.gpgsign false
   ;;
 clear)
   reset

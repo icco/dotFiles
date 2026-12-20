@@ -1,6 +1,6 @@
 [user]
 	name = Nat Welch
-	signingkey = CB666BC6
+	signingkey = 4C7FCAD0D432247315A71215FC6177E3CB666BC6
 	email = nat@laurel.ai
 
 # vim: set filetype=gitconfig:

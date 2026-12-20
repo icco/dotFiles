@@ -1,10 +1,10 @@
 [user]
 	email = nat@natwelch.com
 	name = Nat Welch
-	signingkey = C4EEF77F
+	signingkey = 27E1EC35A2C3822379094DB5A931B605C4EEF77F
 [alias]
 	ci = commit
-	clean-branches = !git branch | grep -ve ' (master|main)$' | xargs git branch -D
+	clean-branches = !git branch --format='%(refname:short)' | grep -vE '^(master|main)$' | xargs -r git branch -D
 	co = checkout
 	delete-merged = !git branch --merged | grep -v \"\\*\" | xargs -n 1 git branch -d
 	l = log --oneline --graph --decorate --date-order
@@ -34,8 +34,12 @@
 	commitGraph = true
 	pager = delta
 	whitespace=fix,-indent-with-non-tab,trailing-space,cr-at-eol
-[credential]
-	helper = store
+[credential "https://github.com"]
+	helper =
+	helper = !gh auth git-credential
+[credential "https://gist.github.com"]
+	helper =
+	helper = !gh auth git-credential
 [daemon]
 	uploadarch = true
 [delta]
