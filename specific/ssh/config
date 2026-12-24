@@ -1,3 +1,4 @@
+Include ~/.namespace/ssh/*.ssh
 Include ~/.orbstack/ssh/config
 
 Host morns
