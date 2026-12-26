@@ -7,6 +7,9 @@ export HOMEBREW_NO_ENV_HINTS=1
 
 export VIRTUAL_ENV_DISABLE_PROMPT=1
 
+# Plugins such as zoxide need brew on PATH before the host files load.
+[[ -d /opt/homebrew/bin ]] && path=(/opt/homebrew/bin $path)
+
 ZSH_THEME="icco"
 
 HIST_STAMPS="yyyy-mm-dd"
