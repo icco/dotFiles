@@ -61,6 +61,6 @@ export LANG=en_US.UTF-8
 
 export GOPROXY="https://proxy.golang.org"
 
-path=($HOME/.yarn/bin $HOME/.config/yarn/global/node_modules/.bin $GOPATH/bin $path)
+path=($GOPATH/bin $path)
 
 # vim: set filetype=zsh:
