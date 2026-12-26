@@ -1,5 +1,4 @@
 export GOPATH=~/Projects/
-export PATH="$GOPATH/bin:$PATH"
 export GO111MODULE=on
 
 # nvm without nvm_auto; see nvm_init_lazy in globals.zsh
