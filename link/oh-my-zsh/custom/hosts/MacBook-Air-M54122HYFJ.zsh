@@ -5,7 +5,7 @@ export ART_API_URL=https://art.natwelch.com
 export ART_API_AUDIENCE=32555940559.apps.googleusercontent.com
 
 # Try and fix PATH
-export PATH="/opt/homebrew/bin:/usr/local/sbin:/usr/local/bin:${HOME}/.local/bin/:$PATH"
+export PATH="/opt/homebrew/bin:/opt/homebrew/sbin:/usr/local/sbin:/usr/local/bin:${HOME}/.local/bin/:$PATH"
 
 # alias ls to GNU ls with colors
 alias ls="/opt/homebrew/bin/gls --color";
