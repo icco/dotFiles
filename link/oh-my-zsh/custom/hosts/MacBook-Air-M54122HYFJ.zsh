@@ -17,7 +17,6 @@ export LS_COLORS=$(vivid generate iceberg-dark)
 
 # Golang
 export GOPATH="$HOME/Projects"
-export PATH="$GOPATH/bin:$PATH"
 export GO111MODULE="on"
 export GOPRIVATE="github.com/pinginc/*"
 

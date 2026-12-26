@@ -2,7 +2,6 @@
 
 # Golang
 export GOPATH=~/Projects/
-export PATH="$GOPATH/bin:$PATH"
 export GO111MODULE=on
 
 export PATH="/snap/bin:$PATH"

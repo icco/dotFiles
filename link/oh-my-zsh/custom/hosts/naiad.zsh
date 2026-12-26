@@ -1,7 +1,6 @@
 
 # Golang
 export GOPATH=~/Projects/
-export PATH="$GOPATH/bin:$PATH"
 
 # GPG
 PINENTRY_USER_DATA="USE_CURSES=1"

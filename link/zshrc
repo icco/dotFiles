@@ -61,6 +61,6 @@ export LANG=en_US.UTF-8
 
 export GOPROXY="https://proxy.golang.org"
 
-path=($GOPATH/bin $path)
+path=(${GOPATH:+$GOPATH/bin} $path)
 
 # vim: set filetype=zsh:
