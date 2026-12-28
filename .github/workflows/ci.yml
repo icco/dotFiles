@@ -33,7 +33,7 @@ jobs:
           grep -lE '^#!.*zsh$' bin/* | xargs -n1 zsh -n
           zsh -n link/zshrc
       - name: Run zshellcheck on zshrc
-        uses: afadesigns/zshellcheck@55a5407a798af569742e182e0ac8e911f9ead9c8
+        uses: afadesigns/zshellcheck@6292c70457ac951d8e718819e76ab795b8197576
         with:
           version: v1.8.0
           args: link/zshrc
