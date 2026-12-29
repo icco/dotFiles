@@ -105,4 +105,7 @@ autoload -Uz zmv
 autoload -U +X bashcompinit && bashcompinit
 complete -o nospace -C /opt/homebrew/bin/wizcli wizcli
 
+# After every PATH edit above, so mise-managed tools win
+eval "$(mise activate zsh)"
+
 # vim: set filetype=zsh:
